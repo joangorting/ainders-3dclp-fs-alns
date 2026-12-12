@@ -1,0 +1,35 @@
+{
+  "title": "ainders-3dclp-fs-alns (v1.0.0): Clean-Room Full-Support 3D Container Loading Solver (FS-Deck GPB, Dual-Shadow-Price BSG, Support-DAG ALNS, Residual-Cavity Exact B&B) and 4,290 Verified Certificates",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "description": "Clean-room MIT-licensed C++17 single-thread solver (clp_neon_ab / clp_neon_ab_scaled) and zero-shared-code exact integer Python verifier (verify_sol_cleanroom.py) for the 3D Single Container Loading Problem (3D-CLP) under C1 orientation constraints and 100% bottom-face full vertical support on Bischoff & Ratcliff (1995) BR1-BR7, Davies & Bischoff (1999) BR0 and BR8-BR15, and fresh Off-BR / EUR-Pallet (1200x800x1800 mm) benchmarks. Bundles all 4,290/4,290 triple-verified equal-budget paired .sol certificates (3,200 Full-1600 equal-30s BR0-BR15 + 90 Pilot-150s 3-arm unseen + 300 strictly isolated Studio 150s unseen confirmatory + 700 Off-BR & EUR-Pallet generalization exam) plus strict archive-bijection verification (verify_all.sh) and external GPLv3 comparator reproduction patch. Primary timing-clean 30s unseen holdouts vs. same-VM BSG-VCS (--fsb): BR1-15 (n=1,337) +0.7254 pp [95% CI +0.6937, +0.7571] (1,193W/20T/124L); BR0-15 (n=1,427) +0.7198 pp [95% CI +0.6845, +0.7551] (1,229W/73T/125L). Published by Ainders (ainders.dk).",
+  "creators": [
+    {
+      "name": "Houlberg, Anders",
+      "affiliation": "Ainders (ainders.dk)"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Joan, Anton, and Gemini (Ainders Math Lab AI Research Team)",
+      "affiliation": "Ainders (ainders.dk)",
+      "type": "Researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "3D container loading problem",
+    "3D-CLP",
+    "full support",
+    "static stability",
+    "beam search",
+    "adaptive large neighborhood search",
+    "branch and bound",
+    "Bischoff and Ratcliff benchmarks",
+    "EUR-pallet",
+    "cleanroom verification",
+    "Ainders"
+  ],
+  "notes": "Research Lead: Anders Houlberg (Ainders, https://www.ainders.dk). Contributors: Joan, Anton, and Gemini — Published by Ainders (ainders.dk). Code and certificates under MIT license; optional external comparator reproduction patch in comparator/ is GPLv3. Bischoff & Ratcliff BR0-BR15 input files are not redistributed and are SHA-256-pinned in verify_all.sh."
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this solver, cleanroom verifier, or benchmark artifacts, please cite this release as below."
+title: "ainders-3dclp-fs-alns: Clean-Room Full-Support 3D Container Loading Solver (FS-Deck GPB, Dual-Shadow-Price BSG, Support-DAG ALNS, and Residual-Cavity Exact B&B)"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    email: "anders@ainders.dk"
+    affiliation: "Ainders"
+  - name: "Ainders AI Research Team (Anton, Joan, Astra, Fable)"
+keywords:
+  - "3D container loading problem"
+  - "3D-CLP"
+  - "full support"
+  - "static stability"
+  - "beam search"
+  - "adaptive large neighborhood search"
+  - "branch and bound"
+  - "Bischoff and Ratcliff benchmarks"
+  - "cleanroom verification"
+abstract: >-
+  Clean-room MIT-licensed C++17 single-thread solver and zero-shared-code exact
+  integer Python verifier for the 3D Single Container Loading Problem (3D-CLP)
+  under C1 orientation constraints and 100% bottom-face full vertical support on
+  the Bischoff & Ratcliff (1995) BR1-BR7 and Davies & Bischoff (1999) BR0,
+  BR8-BR15 benchmarks.

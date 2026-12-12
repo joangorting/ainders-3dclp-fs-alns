@@ -1,0 +1,220 @@
+{
+  "name": "3dclp_full_1600_colab_manifest",
+  "utc_generated": "2026-12-09T15:16:56Z",
+  "run_dir": "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired",
+  "mode": "paired",
+  "time_limits_sec": [
+    30.0
+  ],
+  "coverage": {
+    "present": 1600,
+    "expected": 1600,
+    "missing": 0,
+    "duplicates": 0,
+    "complete_1600": true
+  },
+  "bijection_audit": {
+    "all_ok": true,
+    "results_json": "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/.tmp_merged_for_bijection.json",
+    "tarballs": [
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_0/outputs/sols_BR0.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_0/outputs/sols_BR15.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_0/outputs/sols_BR7.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_0/outputs/sols_BR8.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_1/outputs/sols_BR1.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_1/outputs/sols_BR14.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_1/outputs/sols_BR6.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_1/outputs/sols_BR9.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_2/outputs/sols_BR10.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_2/outputs/sols_BR13.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_2/outputs/sols_BR2.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_2/outputs/sols_BR5.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_3/outputs/sols_BR11.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_3/outputs/sols_BR12.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_3/outputs/sols_BR3.tar.gz",
+      "/Users/joan/logistics-opt-lab/3d-bin-packing/track_b_neon/full_1600_colab/runs/full1600_30s_paired/shard_3/outputs/sols_BR4.tar.gz"
+    ],
+    "expected_sol_keys": 3200,
+    "expected_budget_keys": 3200,
+    "tarball_sol_members": 3200,
+    "verified_bijection_count": 3200,
+    "missing_in_tarball": 0,
+    "extra_in_tarball": 0,
+    "error_count": 0,
+    "errors": []
+  },
+  "shards": [
+    {
+      "shard": 0,
+      "file": "shard_0/outputs/results_shard0.json",
+      "status": "passed",
+      "completed_instances": 400,
+      "classes": [
+        "BR0",
+        "BR7",
+        "BR8",
+        "BR15"
+      ],
+      "cpu_model": "AMD EPYC 7B12",
+      "binaries": {
+        "clp_neon_ab_sha256": "c918599d8b8b5ebc94b63e5a76022013b1b3dac163694c0f07befceca76e2c70",
+        "metasolver_bsg_clp_sha256": "da706e91f3c3af107ca42055d7f1185f666c88a5c228708b8dde1154d09cc915"
+      },
+      "utc_started": "2026-12-08T18:43:19Z",
+      "utc_finished": "2026-12-09T01:16:41Z",
+      "cleanroom_bijection_verify": {
+        "all_ok": true,
+        "expected_sol_keys": 800,
+        "tarball_sol_members": 800,
+        "verified_bijection_count": 800,
+        "missing_in_tarball": 0,
+        "extra_in_tarball": 0,
+        "error_count": 0
+      }
+    },
+    {
+      "shard": 1,
+      "file": "shard_1/outputs/results_shard1.json",
+      "status": "passed",
+      "completed_instances": 400,
+      "classes": [
+        "BR1",
+        "BR6",
+        "BR9",
+        "BR14"
+      ],
+      "cpu_model": "AMD EPYC 7B12",
+      "binaries": {
+        "clp_neon_ab_sha256": "c918599d8b8b5ebc94b63e5a76022013b1b3dac163694c0f07befceca76e2c70",
+        "metasolver_bsg_clp_sha256": "da706e91f3c3af107ca42055d7f1185f666c88a5c228708b8dde1154d09cc915"
+      },
+      "utc_started": "2026-12-09T11:57:25Z",
+      "utc_finished": "2026-12-09T15:14:00Z",
+      "cleanroom_bijection_verify": {
+        "all_ok": true,
+        "expected_sol_keys": 800,
+        "tarball_sol_members": 800,
+        "verified_bijection_count": 800,
+        "missing_in_tarball": 0,
+        "extra_in_tarball": 0,
+        "error_count": 0
+      }
+    },
+    {
+      "shard": 2,
+      "file": "shard_2/outputs/results_shard2.json",
+      "status": "passed",
+      "completed_instances": 400,
+      "classes": [
+        "BR2",
+        "BR5",
+        "BR10",
+        "BR13"
+      ],
+      "cpu_model": "AMD EPYC 7B12",
+      "binaries": {
+        "clp_neon_ab_sha256": "c918599d8b8b5ebc94b63e5a76022013b1b3dac163694c0f07befceca76e2c70",
+        "metasolver_bsg_clp_sha256": "da706e91f3c3af107ca42055d7f1185f666c88a5c228708b8dde1154d09cc915"
+      },
+      "utc_started": "2026-12-08T18:43:27Z",
+      "utc_finished": "2026-12-09T01:15:39Z",
+      "cleanroom_bijection_verify": {
+        "all_ok": true,
+        "expected_sol_keys": 800,
+        "tarball_sol_members": 800,
+        "verified_bijection_count": 800,
+        "missing_in_tarball": 0,
+        "extra_in_tarball": 0,
+        "error_count": 0
+      }
+    },
+    {
+      "shard": 3,
+      "file": "shard_3/outputs/results_shard3.json",
+      "status": "passed",
+      "completed_instances": 400,
+      "classes": [
+        "BR3",
+        "BR4",
+        "BR11",
+        "BR12"
+      ],
+      "cpu_model": "AMD EPYC 7B12",
+      "binaries": {
+        "clp_neon_ab_sha256": "c918599d8b8b5ebc94b63e5a76022013b1b3dac163694c0f07befceca76e2c70",
+        "metasolver_bsg_clp_sha256": "da706e91f3c3af107ca42055d7f1185f666c88a5c228708b8dde1154d09cc915"
+      },
+      "utc_started": "2026-12-09T01:19:53Z",
+      "utc_finished": "2026-12-09T07:53:25Z",
+      "cleanroom_bijection_verify": {
+        "all_ok": true,
+        "expected_sol_keys": 800,
+        "tarball_sol_members": 800,
+        "verified_bijection_count": 800,
+        "missing_in_tarball": 0,
+        "extra_in_tarball": 0,
+        "error_count": 0
+      }
+    }
+  ],
+  "reference_csv": "/Users/joan/logistics-opt-lab/3d-bin-packing/data/bsg_br_reference.csv",
+  "reference_csv_sha256": "49422739ef33b2c76e1cde132e185eb02d56a5a527b51243bf8e80c8016f67ff",
+  "artifact_sha256": {
+    "shard_0/outputs/results_shard0.json": "d15664f9a1f94168ba24943dc9c5645c5e16777115f0a48e82b3dae4e8019647",
+    "shard_0/outputs/SHA256SUMS_BR0.txt": "6bd1d2e24e5bb48f42d632cfba5aad5b645ba35e851be1a428c372104222848a",
+    "shard_0/outputs/SHA256SUMS_BR15.txt": "fe20943b41ca53822c1fd8436c2b5632ecb2f235a3cb7033e5432d42d034742d",
+    "shard_0/outputs/SHA256SUMS_BR7.txt": "dea705104deaa68e02ec50b50cc405c71d5b21c78e17066ee5895fcf523828a5",
+    "shard_0/outputs/SHA256SUMS_BR8.txt": "12b723a9a39202e0bf5cb539eb751e3e6195eb1c0c4da9a56ee67f722074615f",
+    "shard_0/outputs/SHA256SUMS_shard0.txt": "977b9c5fda74e4ab6a917f4c0600bd8cf2861cacc9ecfecda3a5a153cf81b386",
+    "shard_0/outputs/results_BR0.json": "91eedbd232f1617ba1583ad2b53541beae422c5c016a5e587c6e38e43fb2ada8",
+    "shard_0/outputs/results_BR15.json": "ed301776669f71f5c0ef80fcf2337e7908ad84bb11beea62a4329453ce651423",
+    "shard_0/outputs/results_BR7.json": "f154aa84721d38354eee6c4302fcb34f32e1a124cb5a0a699691449965c3b7a3",
+    "shard_0/outputs/results_BR8.json": "06cd33b577baa1f8f90231ebffbbff95c969078a757158a713692e386590ff6f",
+    "shard_0/outputs/sols_BR0.tar.gz": "e0aec756d28ea8eefac10fd65d61a3a4278a4628cfde8589a4a6fe02cae14d62",
+    "shard_0/outputs/sols_BR15.tar.gz": "ea268a52cf076a2a716f238922fb4b8f63fb0249a5f21a04728230665b6f05c1",
+    "shard_0/outputs/sols_BR7.tar.gz": "cbc121be368a9d1a38c2a0dd07c4ab051c3e8367b3ce91935f005400d68455c1",
+    "shard_0/outputs/sols_BR8.tar.gz": "bad5e673b506a806a2a4b0e4570c7581ed439389a45badab6c0effb7e45b3eaf",
+    "shard_1/outputs/results_shard1.json": "f06d4473cd337f85d1b3328d224fb43be631f90275710783b0625b9f966a346d",
+    "shard_1/outputs/SHA256SUMS_BR1.txt": "5493a4b070169274619cf31585c4095c5ed28aa3a2c9874d51330de9e4bac46e",
+    "shard_1/outputs/SHA256SUMS_BR14.txt": "4ecdbfd4009535714c7d97dc358dfd883d28a9fc40abe2dde611d7f66a644a07",
+    "shard_1/outputs/SHA256SUMS_BR6.txt": "dbd620bf53f71e3120281c7f1d16746fda810129ed1c41b0a7b4e13674fd2cab",
+    "shard_1/outputs/SHA256SUMS_BR9.txt": "36e5cfd7238a3587ad92499dd714fe7fd4e3b1445e50b685302d27bb1f1a596d",
+    "shard_1/outputs/SHA256SUMS_shard1.txt": "413b023d7b421849b0c3d8bfe0e0f45abc7dff8064582ecdb6593d6599ba7013",
+    "shard_1/outputs/results_BR1.json": "0ef60266f75b1acb09cafceb49b88029d9e1a007709746b64ee660910db53052",
+    "shard_1/outputs/results_BR14.json": "c44076447d3c574283e6533413873ba6c4f30a5f82bf5eda7f39db5faf7eb80d",
+    "shard_1/outputs/results_BR6.json": "18cc9149332071d3e3879d013397c11130fc6ccfe9f21b877c5c3dbd66fec18d",
+    "shard_1/outputs/results_BR9.json": "483b6872ae009b9c8b578afecbd94d3a05b927cd62e8757a9ac422515ad86291",
+    "shard_1/outputs/sols_BR1.tar.gz": "c9dcc7d125467fad2d76eeb66a4bb668981cf054a79cc40d4dc580c9712b878a",
+    "shard_1/outputs/sols_BR14.tar.gz": "958d590466d86b07bcf640d333ba23d53a9d94288d22990873fbded3e1fddcf8",
+    "shard_1/outputs/sols_BR6.tar.gz": "d8ddf6a080551ed9ab9a721188ebc3a8d9f166d062688c5a599fa16a06e657c1",
+    "shard_1/outputs/sols_BR9.tar.gz": "9c78d2f747dffe926d5122c95fb478c74b28e966b618a10db6d25835b396fb87",
+    "shard_2/outputs/results_shard2.json": "7cf08d693ecb3d9b9f14f32230b92739d1637c109a9a95f2736bb6715119a815",
+    "shard_2/outputs/SHA256SUMS_BR10.txt": "970980bd9f54cc69257c32d3063168af07cbd4b0723b270ebbc294f90c69d527",
+    "shard_2/outputs/SHA256SUMS_BR13.txt": "8ea063d606f7ca6e92a880ed655066f7fc64b907b9aa7bae150bcd2af62bec69",
+    "shard_2/outputs/SHA256SUMS_BR2.txt": "fde6bb705b62b6118fec21ca46be9a0d247e6f443322c4ff58dedf386305d539",
+    "shard_2/outputs/SHA256SUMS_BR5.txt": "c7dc8351c2cfe92e3d4bf9a65e11625b115669699fbc82fb9fa2be83945e0d3f",
+    "shard_2/outputs/SHA256SUMS_shard2.txt": "4a12b0c8654fc1ea2904dc76c6953da91ba121b98cc8207c8576f5ef3bf9325e",
+    "shard_2/outputs/results_BR10.json": "bcd9f9cf214dd4732de0bf3648241ae76a8314a6f093ccb54109cd184efafd9f",
+    "shard_2/outputs/results_BR13.json": "73c78d346799c00afee7f69e178f74ec9a96e7e54d0a1dd320fbfa9f961a9613",
+    "shard_2/outputs/results_BR2.json": "4baee4181805498cae6732c12fc2f328580d3bdaf93d2635801cda2a50c0d2d8",
+    "shard_2/outputs/results_BR5.json": "d58288d93af36c183d130058f1711621ef21e064c530c8d5a428862e26bbe05b",
+    "shard_2/outputs/sols_BR10.tar.gz": "409bf8c44ec271aef8c3269840dd378d3e7b9e0e4fd8032d8db4fa8c0a756684",
+    "shard_2/outputs/sols_BR13.tar.gz": "1adf2c71abd417bf5c822fd00cc08055eed7c9a7e9eb052266f51b424f8fc134",
+    "shard_2/outputs/sols_BR2.tar.gz": "c61879264f3bf5795f1fece65d91e9b5cb82c8983b89a44fd3b76cd99c868a4b",
+    "shard_2/outputs/sols_BR5.tar.gz": "c30a8ae9f27e9200efc537e0b0379f21510f1f01c5618bf352d2b3bb58499e5c",
+    "shard_3/outputs/results_shard3.json": "3e295046adac6d5d5760c281b1c3dd107b351e7dc027f1daae4414d967de1984",
+    "shard_3/outputs/SHA256SUMS_BR11.txt": "352ee01f60936479a52837788b214c7587f05b5dc6ea965a7320d7f13eff4daa",
+    "shard_3/outputs/SHA256SUMS_BR12.txt": "6bbf2dd4f29ab58e5bbc11f06b51ce9e1496882c74bd5d7dc74601269ea3afb3",
+    "shard_3/outputs/SHA256SUMS_BR3.txt": "3a7865e315336cc58b42e7e0a23b8564fb7747225b0aa15469812d6be5d4d0fc",
+    "shard_3/outputs/SHA256SUMS_BR4.txt": "9e69543d7be5d2a0d14cb0156c1c64e863bd4aacb753d2f93e941243634f512a",
+    "shard_3/outputs/SHA256SUMS_shard3.txt": "c7e4fb218ef8be00f211a22054d59e0018017f0139a17511720fbfbe8c41fbf7",
+    "shard_3/outputs/results_BR11.json": "25d98ec5a516a0979e35288222b760283d03e857dff8e4fce0aa68010a45b5eb",
+    "shard_3/outputs/results_BR12.json": "6140be48b37662090854e77eead496e90167e175a00b98c0143155c02c0eb1aa",
+    "shard_3/outputs/results_BR3.json": "716d29e403aef8c9fc31e48af258b608b75eaef8e444d7cae85a92b20aea7aa1",
+    "shard_3/outputs/results_BR4.json": "fe27f9134072a1e82be6e09dca3e72a73e02fd1a8b17e02bdc8f3bcbe4682656",
+    "shard_3/outputs/sols_BR11.tar.gz": "a216599e22cdc57b55b2bf4fb5be6e7ed0f75a510f1344a2f075a088fabcf1d2",
+    "shard_3/outputs/sols_BR12.tar.gz": "f87b3be83b9aac2e633ba27f89b63465171951232a982a46c408216717968a58",
+    "shard_3/outputs/sols_BR3.tar.gz": "56281a55bf5dc068ea3f6aef30fd561431c5a6e8bd2489882d6646873cf8ab7a",
+    "shard_3/outputs/sols_BR4.tar.gz": "4442e1a5c008217c8a5a73aadadab8261290337c5712c41453f663964897deb2"
+  }
+}

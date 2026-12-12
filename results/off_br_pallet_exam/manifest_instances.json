@@ -1,0 +1,226 @@
+{
+  "master_seed": 20261209,
+  "k_values": [
+    4,
+    7,
+    11,
+    13,
+    17,
+    25,
+    35
+  ],
+  "n_per_cell": 25,
+  "total_instances": 350,
+  "files": [
+    {
+      "file": "OFFBR_K4.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 4,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99786,
+      "min_vol_ratio": 0.98983,
+      "mean_boxes": 145.16,
+      "sha256": "fdc3a9f873e65284fd4e646afdfaeffe3499cd0761705d43a9cb9009a88637c4"
+    },
+    {
+      "file": "OFFBR_K7.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 7,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99865,
+      "min_vol_ratio": 0.99646,
+      "mean_boxes": 122.76,
+      "sha256": "07413fbbcecaf66d56f9adf77f326128cf9e08cf27c3e3359b2d3e579477146e"
+    },
+    {
+      "file": "OFFBR_K11.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 11,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99889,
+      "min_vol_ratio": 0.99531,
+      "mean_boxes": 133.8,
+      "sha256": "73d20838c0b4aeebdd347b46dacf2a8ae26b187f025e8d1000290118e155d524"
+    },
+    {
+      "file": "OFFBR_K13.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 13,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99916,
+      "min_vol_ratio": 0.99746,
+      "mean_boxes": 124.16,
+      "sha256": "a28c7d71924ac36befb7e7bcdbdf30419db623635a9792e5a3e937a360e637a9"
+    },
+    {
+      "file": "OFFBR_K17.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 17,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99915,
+      "min_vol_ratio": 0.99692,
+      "mean_boxes": 131.52,
+      "sha256": "bc8ef340db0962ae8f9c6d2f0a2686a3b297fcc2ccc667e2a45871879f80edd2"
+    },
+    {
+      "file": "OFFBR_K25.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 25,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99934,
+      "min_vol_ratio": 0.99777,
+      "mean_boxes": 130.72,
+      "sha256": "5dcc4b42460cb85f0e5b0b6bbfcd165b0dcd9d5f8fed086651a4df04addd69d9"
+    },
+    {
+      "file": "OFFBR_K35.txt",
+      "container": "OFFBR",
+      "dims": [
+        587,
+        233,
+        220
+      ],
+      "K": 35,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99949,
+      "min_vol_ratio": 0.99842,
+      "mean_boxes": 129.84,
+      "sha256": "f774788fc8bebd56e17e558e651a17a0a3057312941acc545e734fdb282f8aa0"
+    },
+    {
+      "file": "EURPAL_K4.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 4,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99843,
+      "min_vol_ratio": 0.99464,
+      "mean_boxes": 138.0,
+      "sha256": "9d11413e49a560ebe0a7dfd2fe4e40d3e9dd640808babba199e5e14c5f717927"
+    },
+    {
+      "file": "EURPAL_K7.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 7,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99861,
+      "min_vol_ratio": 0.99586,
+      "mean_boxes": 140.28,
+      "sha256": "d1e3a67444a648adc9a59e20eb57b615c24736021348e899ace18df5a4c60a4b"
+    },
+    {
+      "file": "EURPAL_K11.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 11,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99897,
+      "min_vol_ratio": 0.99677,
+      "mean_boxes": 137.12,
+      "sha256": "b012b1fd8d29014d082b51c6cdabc82b3a81011e14256860ba5bfd435f499b39"
+    },
+    {
+      "file": "EURPAL_K13.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 13,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99914,
+      "min_vol_ratio": 0.99639,
+      "mean_boxes": 141.04,
+      "sha256": "86059598a4d1678660359f015501d144bfc988b842a5d68bd29613f153c1400e"
+    },
+    {
+      "file": "EURPAL_K17.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 17,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99915,
+      "min_vol_ratio": 0.99727,
+      "mean_boxes": 141.44,
+      "sha256": "5fbc1e15a1d1b9c946b268e838456a912049d3f1e0f466d5df15e3ae1814036a"
+    },
+    {
+      "file": "EURPAL_K25.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 25,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99945,
+      "min_vol_ratio": 0.99861,
+      "mean_boxes": 136.32,
+      "sha256": "cf64290b38054481bef0efa1704dcc9335249a58dea170ebce5f9ea22cad3b77"
+    },
+    {
+      "file": "EURPAL_K35.txt",
+      "container": "EURPAL",
+      "dims": [
+        1200,
+        800,
+        1800
+      ],
+      "K": 35,
+      "n_instances": 25,
+      "mean_vol_ratio": 0.99947,
+      "min_vol_ratio": 0.99872,
+      "mean_boxes": 130.68,
+      "sha256": "3dba029b8e1b0bb99b060e7423511e81bcae2abb931c25311dccb129e1874101"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+--- a/problems/clp/main_clp.cpp
++++ b/problems/clp/main_clp.cpp
+@@ -7,6 +7,7 @@
+ 
+ #include <iostream>
+ #include <fstream>
++#include <iomanip>
+ #include "args.hxx"
+ //#include "objects/State.cpp"
+ #include "clpState.h"
+@@ -62,6 +63,80 @@
+ 	dfsPrintChild(root,myfile);
+ }
+ 
++/*
++ * Adapter-only exporter.  The public Metasolver tree stores a solution as
++ * nested blocks, while the independent checker needs one line per original
++ * box.  Keep the traversal here deliberately small and auditable: every
++ * leaf block contributes exactly one box, and the accumulated AABB offset is
++ * the placement in the container coordinate system.
++ */
++int count_box_layout(const Block* block){
++	if(!block) return 0;
++	/* The root/container and composite blocks have child AABBs.  A true
++	 * one-box leaf has no child list; this distinction also handles a
++	 * one-box instance without treating the container as the box. */
++	if(block->blocks && block->blocks->size() > 0){
++		int count = 0;
++		const AABB* child = &block->blocks->top();
++		while(true){
++			count += count_box_layout(child->getBlock());
++			if(!block->blocks->has_next()) break;
++			child = &block->blocks->next();
++		}
++		return count;
++	}
++	return (block->n_boxes == 1 && block->nb_boxes.size() == 1 &&
++			block->nb_boxes.begin()->second == 1) ? 1 : 0;
++}
++
++int emit_box_layout(const Block* block, long ox, long oy, long oz, ostream& os){
++	if(!block) return 0;
++	/* The root/container and composite blocks have child AABBs.  A true
++	 * one-box leaf has no child list; this distinction also handles a
++	 * one-box instance without treating the container as the box. */
++	if(block->blocks && block->blocks->size() > 0){
++		int emitted = 0;
++		const AABB* child = &block->blocks->top();
++		while(true){
++			const Vector3& p = child->getMins();
++			emitted += emit_box_layout(child->getBlock(), ox + p.getX(), oy + p.getY(), oz + p.getZ(), os);
++			if(!block->blocks->has_next()) break;
++			child = &block->blocks->next();
++		}
++		return emitted;
++	}
++	if(block->n_boxes != 1 || block->nb_boxes.size() != 1 ||
++			block->nb_boxes.begin()->second != 1) return 0;
++	const BoxShape* box = block->nb_boxes.begin()->first;
++	/* Contract: BOX item x y z length width height. */
++	os << "BOX " << box->get_id() << " "
++	   << ox << " " << oy << " " << oz << " "
++	   << block->getL() << " " << block->getW() << " " << block->getH() << "\n";
++	return 1;
++}
++
++bool emit_solution_layout(const clpState& best, int inst, bool fsb, double eval, ostream& os){
++	const int expected = best.cont ? best.cont->n_boxes : -1;
++	const int counted = count_box_layout(best.cont);
++	if(counted != expected){
++		cerr << "ERROR: layout leaf count " << counted
++		     << " differs from packed box count " << expected << endl;
++		return false;
++	}
++	os << "MODE " << (fsb ? "3dclp_full_support" : "3dclp_unsupported") << "\n";
++	os << "INSTANCE " << inst + 1 << "\n";
++	os << "CONTAINER " << best.cont->getL() << " " << best.cont->getW() << " " << best.cont->getH() << "\n";
++	os << "CONTAINER_VOL " << std::setprecision(17) << best.cont->getVolume() << "\n";
++	os << "PACKED_VOL " << best.cont->getOccupiedVolume() << "\n";
++	os << "UTILIZATION " << std::setprecision(17) << eval * 100.0 << "\n";
++	os << "BOXES " << best.cont->n_boxes << "\n";
++	if(emit_box_layout(best.cont, 0, 0, 0, os) != expected){
++		cerr << "ERROR: layout changed while exporting" << endl;
++		return false;
++	}
++	return true;
++}
++
+ int main(int argc, char** argv){
+ 
+ 
+@@ -78,6 +153,8 @@
+ 	args::ValueFlag<double> _delta(parser, "double", "Delta parameter", {"delta"});
+ 	args::ValueFlag<double> _p(parser, "double", "p parameter", {'p'});
+ 	args::Flag _json(parser, "double", "json output tuple: (loaded, remaining, utilization)", {"json"});
++	args::Flag _show_layout(parser, "layout", "Show one machine-readable BOX line per original box", {"show_layout"});
++	args::ValueFlag<string> _out_sol(parser, "file", "Write a machine-readable solution layout", {"out_sol"});
+ 	args::Flag _verbose(parser, "layout", "Show the actions to reach the solution", {"verbose"});
+ 	args::ValueFlag<int> _verbose2(parser, "layout", "Show the actions to reach the solution (v2). Should be indicated the number of actions per state", {"verbose2"});
+ 
+@@ -203,6 +280,23 @@
+     cout << "% volume utilization" << endl;
+ 	cout << eval*100 << endl;
+ 	// << " " << de->get_best_state()->get_value2() << " " << eval*de->get_best_state()->get_value2() << endl;
++
++	if(_show_layout || _out_sol){
++		const clpState* best = dynamic_cast<const clpState*>(de->get_best_state());
++		if(!best){
++			cerr << "ERROR: best state is not a clpState" << endl;
++			return 1;
++		}
++		if(_show_layout && !emit_solution_layout(*best, inst, fsb, eval, cout)) return 1;
++		if(_out_sol){
++			ofstream out(_out_sol.Get());
++			if(!out){
++				cerr << "ERROR: cannot open --out_sol " << _out_sol.Get() << endl;
++				return 1;
++			}
++			if(!emit_solution_layout(*best, inst, fsb, eval, out)) return 1;
++		}
++	}
+ 
+ 
+     if(_plot){
+--- a/problems/clp/objects2/Block.h
++++ b/problems/clp/objects2/Block.h
+@@ -175,7 +175,11 @@
+ 
+ 	virtual void insert(const Block& block, const Vector3& point, const Vector3 min_dim=Vector3(0,0,0));
+ 
+-	virtual list<const Block* > create_new_blocks(const Block* b2, double min_fr, const Vector3& max_dim) const;
++	/* Keep the exact four-argument signature of Block::create_new_blocks.
++	 * The generator dispatches with wmax; omitting it here silently selects
++	 * the base implementation and mixes ordinary Blocks into an FSB search. */
++	virtual list<const Block* > create_new_blocks(const Block* b2, double min_fr,
++			const Vector3& max_dim, double wmax=0.0) const override;
+ 
+ protected:
+ 	//only the clone function can use the copy constructor
+--- a/problems/clp/objects2/Block_fsb.cpp
++++ b/problems/clp/objects2/Block_fsb.cpp
+@@ -23,7 +23,12 @@
+ long Block_fsb::getPA_W() const{return pa_w;}
+ 
+ 
+-list<const Block* > Block_fsb::create_new_blocks(const Block* _b2, double min_fr, const Vector3& max_dim) const{
++list<const Block* > Block_fsb::create_new_blocks(const Block* _b2, double min_fr,
++		const Vector3& max_dim, double wmax) const{
++	/* BR instances use unit/unweighted boxes.  Keep the upstream FSB
++	 * construction unchanged and deliberately ignore the optional weight
++	 * bound, while matching Block's four-argument virtual signature. */
++	(void)wmax;
+ 
+ 	const Block_fsb* b1=this;
+ 	const Block_fsb* b2=dynamic_cast<const Block_fsb*>(_b2);
+@@ -79,7 +84,7 @@
+ 				new_block->pa_l=min(b1->pa_l,b2->pa_l);
+ 				break;
+ 			case 2:
+-				if(b1->pa_l >= b2->pa_l && b1->pa_w >= b2->pa_w){
++				if(b1->pa_l >= b2->getL() && b1->pa_w >= b2->getW()){
+ 					new_block->insert(*b1, Vector3(0,0,0));
+ 					new_block->insert(*b2, Vector3(0,0,b1->getH()));
+ 				}else{
